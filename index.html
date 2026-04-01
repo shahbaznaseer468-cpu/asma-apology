@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Asma 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffe4f2,#e6f0ff);
+text-align:center;
+overflow-x:hidden;
+}
+
+.page{
+display:none;
+padding:40px 20px;
+max-width:600px;
+margin:auto;
+}
+
+.active{
+display:block;
+}
+
+p{
+font-size:18px;
+line-height:1.7;
+color:#444;
+}
+
+button{
+padding:12px 25px;
+font-size:16px;
+border:none;
+border-radius:25px;
+background:#ff4d88;
+color:white;
+margin-top:20px;
+cursor:pointer;
+}
+
+.sound{
+position:fixed;
+top:15px;
+right:15px;
+font-size:30px;
+cursor:pointer;
+}
+
+#noBtn{
+position:absolute;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SOUND ICON -->
+<div class="sound" id="soundIcon">🔇</div>
+
+<!-- MUSIC -->
+<audio id="song">
+<source src="dedicated.MP3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<p>
+Hi Asma…<br><br>
+Sorry yaar… jo kuch bhi hua uske liye.  
+Main ne bas flow flow mein bol diya tha…  
+lekin meri waisi intentions bilkul bhi nahi thi.
+</p>
+<button onclick="nextPage(2)">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<p>
+Aur ek baat honestly…<br><br>
+jab aap naraz hoti hain ya sad hoti hain na,  
+toh mujhe bhi acha nahi lagta.<br><br>
+
+Matlab genuinely…  
+mujhe bhi bohat bura feel hota hai.
+</p>
+<button onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<p>
+Aur wo jo ek din aap ne pic dikhai thi…<br><br>
+
+usmein aapki eyes…  
+I mean seriously 😅<br><br>
+
+thodi si unfair thi…  
+itni achi kyun thi?
+</p>
+<button onclick="nextPage(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<p>
+Main zyada kuch nahi kahunga…<br><br>
+bas ek chhoti si cheez dedicate karni thi 👇
+</p>
+
+<button onclick="playSong()">Play Song 🎵</button>
+<br><br>
+<button onclick="nextPage(5)">Next</button>
+</div>
+
+<!-- PAGE 5 FINAL -->
+<div class="page" id="page5">
+<p>
+Toh… maaf kiya mujhe? 🥺
+</p>
+
+<div style="position:relative; height:120px;">
+<button onclick="yesClicked()">Yes 😊</button>
+<button id="noBtn">No 😅</button>
+</div>
+
+<p id="response" style="color:#ff4d88;font-size:18px;"></p>
+</div>
+
+<script>
+
+// PAGE CHANGE
+function nextPage(p){
+document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"))
+document.getElementById("page"+p).classList.add("active")
+}
+
+// SOUND TOGGLE
+const icon=document.getElementById("soundIcon")
+const song=document.getElementById("song")
+
+icon.addEventListener("click",()=>{
+if(song.paused){
+song.play()
+icon.innerText="🔊"
+}else{
+song.pause()
+icon.innerText="🔇"
+}
+})
+
+// PLAY SONG BUTTON
+function playSong(){
+song.play()
+icon.innerText="🔊"
+}
+
+// YES CLICK
+function yesClicked(){
+document.getElementById("response").innerText="Thank youu 🥺💖… ab sach mein acha feel ho raha hai."
+}
+
+// NO BUTTON MOVE
+const noBtn=document.getElementById("noBtn")
+
+noBtn.addEventListener("mouseover",()=>{
+let x=Math.random()*200-100
+let y=Math.random()*100-50
+noBtn.style.transform=`translate(${x}px,${y}px)`
+})
+
+</script>
+
+</body>
+</html>
